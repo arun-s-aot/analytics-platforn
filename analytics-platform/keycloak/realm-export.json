@@ -1,0 +1,53 @@
+{
+  "realm": "analytics",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      { "name": "viewer" },
+      { "name": "editor" },
+      { "name": "admin" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "analytics-platform",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"],
+      "attributes": { "pkce.code.challenge.method": "S256" },
+      "protocolMappers": [
+        {
+          "name": "tenant_key",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "tenant_key",
+            "claim.name": "tenant_key",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "analyst-a",
+      "enabled": true,
+      "email": "analyst-a@example.com",
+      "credentials": [{ "type": "password", "value": "password", "temporary": false }],
+      "attributes": { "tenant_key": ["tenant-a"] },
+      "realmRoles": ["editor"]
+    },
+    {
+      "username": "analyst-b",
+      "enabled": true,
+      "email": "analyst-b@example.com",
+      "credentials": [{ "type": "password", "value": "password", "temporary": false }],
+      "attributes": { "tenant_key": ["tenant-b"] },
+      "realmRoles": ["admin"]
+    }
+  ]
+}
